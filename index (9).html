@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مشغل مصحف ورش | Warsh Mushaf Player</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F4E4BA;
+      --gold-dark: #B8860B;
+      --green-deep: #1B4D3E;
+      --green-dark: #0D2818;
+      --green-medium: #2D5A4A;
+      --cream: #FDF8E8;
+      --brown: #8B4513;
+      --burgundy: #722F37;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Amiri', serif;
+      background: var(--green-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Islamic geometric pattern background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 50px,
+          rgba(212, 175, 55, 0.03) 50px,
+          rgba(212, 175, 55, 0.03) 51px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 50px,
+          rgba(212, 175, 55, 0.03) 50px,
+          rgba(212, 175, 55, 0.03) 51px
+        ),
+        repeating-linear-gradient(
+          45deg,
+          transparent,
+          transparent 35px,
+          rgba(212, 175, 55, 0.02) 35px,
+          rgba(212, 175, 55, 0.02) 36px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 35px,
+          rgba(212, 175, 55, 0.02) 35px,
+          rgba(212, 175, 55, 0.02) 36px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    /* Main card */
+    .player-card {
+      background: linear-gradient(145deg, var(--green-deep), var(--green-dark));
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(212, 175, 55, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+      border: 2px solid var(--gold-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative corner ornaments */
+    .player-card::before,
+    .player-card::after {
+      content: '❁';
+      position: absolute;
+      font-size: 24px;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+    .player-card::before { top: 10px; right: 15px; }
+    .player-card::after { top: 10px; left: 15px; }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .header h1 {
+      font-family: 'Scheherazade New', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 5px;
+    }
+
+    .header .subtitle {
+      font-size: 0.95rem;
+      color: var(--gold-light);
+      opacity: 0.8;
+    }
+
+    .bismillah {
+      font-family: 'Amiri Quran', serif;
+      font-size: 1.8rem;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 25px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Selectors */
+    .selector-group {
+      margin-bottom: 20px;
+    }
+
+    .selector-label {
+      display: block;
+      color: var(--gold-light);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      padding-right: 5px;
+    }
+
+    select {
+      width: 100%;
+      padding: 14px 18px;
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+      border: 1px solid var(--gold-dark);
+      border-radius: 12px;
+      color: var(--cream);
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 15px center;
+      transition: all 0.3s ease;
+    }
+
+    select:hover {
+      border-color: var(--gold);
+      background-color: rgba(212, 175, 55, 0.1);
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    select option {
+      background: var(--green-dark);
+      color: var(--cream);
+      padding: 10px;
+    }
+
+    /* Current Surah Display */
+    .current-surah {
+      text-align: center;
+      padding: 25px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+      border-radius: 15px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .surah-name {
+      font-family: 'Scheherazade New', serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      margin-bottom: 5px;
+    }
+
+    .surah-info {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Progress Bar */
+    .progress-container {
+      margin-bottom: 15px;
+    }
+
+    .time-display {
+      display: flex;
+      justify-content: space-between;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      font-family: 'Courier New', monospace;
+      direction: ltr;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      cursor: pointer;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .control-btn {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
+      border: 1px solid var(--gold-dark);
+      border-radius: 50%;
+      color: var(--gold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .control-btn:hover {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.2));
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .control-btn:active {
+      transform: scale(0.95);
+    }
+
+    .control-btn.small {
+      width: 45px;
+      height: 45px;
+      font-size: 1.2rem;
+    }
+
+    .control-btn.large {
+      width: 70px;
+      height: 70px;
+      font-size: 1.8rem;
+    }
+
+    .play-btn {
+      background: linear-gradient(145deg, var(--gold), var(--gold-dark));
+      color: var(--green-dark);
+    }
+
+    .play-btn:hover {
+      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+    }
+
+    /* Skip buttons */
+    .skip-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .skip-btn {
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      color: var(--gold-light);
+      padding: 8px 16px;
+      font-family: 'Amiri', serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .skip-btn:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* Volume */
+    .volume-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .volume-icon {
+      color: var(--gold);
+      font-size: 1.2rem;
+    }
+
+    .volume-slider {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 3px;
+      appearance: none;
+      cursor: pointer;
+      direction: ltr;
+    }
+
+    .volume-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .volume-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      background: var(--gold);
+      border-radius: 50%;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* Download Button */
+    .download-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(145deg, var(--burgundy), #5a252c);
+      border: 1px solid var(--gold-dark);
+      border-radius: 12px;
+      color: var(--gold-light);
+      font-family: 'Amiri', serif;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .download-btn:hover {
+      background: linear-gradient(145deg, #8a3640, var(--burgundy));
+      box-shadow: 0 5px 15px rgba(114, 47, 55, 0.4);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Loading State */
+    .loading {
+      text-align: center;
+      color: var(--gold-light);
+      padding: 20px;
+    }
+
+    .loading-spinner {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(212, 175, 55, 0.3);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--gold-light);
+      opacity: 0.6;
+      font-size: 0.85rem;
+    }
+
+    /* Decorative divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 20px 0;
+      color: var(--gold);
+      opacity: 0.5;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .divider span {
+      font-size: 1.2rem;
+    }
+
+    /* Continuous Play Toggle */
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: var(--gold-light);
+      font-size: 0.9rem;
+    }
+
+    .toggle {
+      position: relative;
+      width: 50px;
+      height: 26px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .toggle.active {
+      background: rgba(212, 175, 55, 0.3);
+      border-color: var(--gold);
+    }
+
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 18px;
+      height: 18px;
+      background: var(--gold);
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .toggle.active::after {
+      right: calc(100% - 21px);
+    }
+
+    /* Speed control */
+    .speed-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .speed-btn {
+      padding: 6px 12px;
+      background: transparent;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 6px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .speed-btn.active {
+      background: rgba(212, 175, 55, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .speed-btn:hover {
+      border-color: var(--gold);
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .player-card {
+        padding: 20px;
+      }
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      .surah-name {
+        font-size: 2rem;
+      }
+      .control-btn.large {
+        width: 60px;
+        height: 60px;
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="player-card">
+      <div class="header">
+        <h1>مشغل مصحف ورش</h1>
+        <div class="subtitle">Warsh Mushaf Player</div>
+      </div>
+
+      <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+      <!-- Reciter Selector -->
+      <div class="selector-group">
+        <label class="selector-label">القارئ</label>
+        <select id="reciterSelect">
+          <option value="hisham">هشام الهراز</option>
+          <option value="ilyas">إلياس حجري</option>
+          <option value="qazabri">عمر القزابري</option>
+        </select>
+      </div>
+
+      <!-- Surah Selector -->
+      <div class="selector-group">
+        <label class="selector-label">السورة</label>
+        <select id="surahSelect"></select>
+      </div>
+
+      <div class="divider"><span>✦</span></div>
+
+      <!-- Current Surah Display -->
+      <div class="current-surah">
+        <div class="surah-name" id="currentSurahName">الفاتحة</div>
+        <div class="surah-info" id="currentSurahInfo">سورة مكية • ٧ آيات</div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-container">
+        <div class="time-display">
+          <span id="currentTime">0:00</span>
+          <span id="totalTime">0:00</span>
+        </div>
+        <div class="progress-bar" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <!-- Skip Controls -->
+      <div class="skip-controls">
+        <button class="skip-btn" id="skipBack">−١٠ ثانية</button>
+        <button class="skip-btn" id="skipForward">+١٠ ثانية</button>
+      </div>
+
+      <!-- Main Controls -->
+      <div class="controls">
+        <button class="control-btn small" id="prevSurah" title="السورة السابقة">⏮</button>
+        <button class="control-btn small" id="rewind" title="ترجيع">⏪</button>
+        <button class="control-btn large play-btn" id="playPause" title="تشغيل/إيقاف">▶</button>
+        <button class="control-btn small" id="forward" title="تقديم">⏩</button>
+        <button class="control-btn small" id="nextSurah" title="السورة التالية">⏭</button>
+      </div>
+
+      <!-- Speed Control -->
+      <div class="speed-control">
+        <span style="color: var(--gold-light); font-size: 0.85rem;">السرعة:</span>
+        <button class="speed-btn" data-speed="0.75">٠.٧٥</button>
+        <button class="speed-btn active" data-speed="1">١</button>
+        <button class="speed-btn" data-speed="1.25">١.٢٥</button>
+      </div>
+
+      <!-- Volume -->
+      <div class="volume-container">
+        <span class="volume-icon">🔊</span>
+        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="100">
+      </div>
+
+      <!-- Continuous Play Toggle -->
+      <div class="toggle-container">
+        <span>التشغيل المستمر</span>
+        <div class="toggle" id="continuousToggle"></div>
+      </div>
+
+      <div class="divider"><span>✦</span></div>
+
+      <!-- Download Button -->
+      <button class="download-btn" id="downloadBtn">
+        <span>⬇</span>
+        <span>تحميل السورة</span>
+      </button>
+    </div>
+
+    <div class="footer">
+      رواية ورش عن نافع
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="auto"></audio>
+
+  <script>
+    // Surah data
+    const SURAHS = [
+      { number: 1, name: "الفاتحة", english: "Al-Fatiha", verses: 7, type: "مكية" },
+      { number: 2, name: "البقرة", english: "Al-Baqara", verses: 286, type: "مدنية" },
+      { number: 3, name: "آل عمران", english: "Aal-Imran", verses: 200, type: "مدنية" },
+      { number: 4, name: "النساء", english: "An-Nisa", verses: 176, type: "مدنية" },
+      { number: 5, name: "المائدة", english: "Al-Ma'ida", verses: 120, type: "مدنية" },
+      { number: 6, name: "الأنعام", english: "Al-An'am", verses: 165, type: "مكية" },
+      { number: 7, name: "الأعراف", english: "Al-A'raf", verses: 206, type: "مكية" },
+      { number: 8, name: "الأنفال", english: "Al-Anfal", verses: 75, type: "مدنية" },
+      { number: 9, name: "التوبة", english: "At-Tawba", verses: 129, type: "مدنية" },
+      { number: 10, name: "يونس", english: "Yunus", verses: 109, type: "مكية" },
+      { number: 11, name: "هود", english: "Hud", verses: 123, type: "مكية" },
+      { number: 12, name: "يوسف", english: "Yusuf", verses: 111, type: "مكية" },
+      { number: 13, name: "الرعد", english: "Ar-Ra'd", verses: 43, type: "مدنية" },
+      { number: 14, name: "إبراهيم", english: "Ibrahim", verses: 52, type: "مكية" },
+      { number: 15, name: "الحجر", english: "Al-Hijr", verses: 99, type: "مكية" },
+      { number: 16, name: "النحل", english: "An-Nahl", verses: 128, type: "مكية" },
+      { number: 17, name: "الإسراء", english: "Al-Isra", verses: 111, type: "مكية" },
+      { number: 18, name: "الكهف", english: "Al-Kahf", verses: 110, type: "مكية" },
+      { number: 19, name: "مريم", english: "Maryam", verses: 98, type: "مكية" },
+      { number: 20, name: "طه", english: "Ta-Ha", verses: 135, type: "مكية" },
+      { number: 21, name: "الأنبياء", english: "Al-Anbiya", verses: 112, type: "مكية" },
+      { number: 22, name: "الحج", english: "Al-Hajj", verses: 78, type: "مدنية" },
+      { number: 23, name: "المؤمنون", english: "Al-Mu'minun", verses: 118, type: "مكية" },
+      { number: 24, name: "النور", english: "An-Nur", verses: 64, type: "مدنية" },
+      { number: 25, name: "الفرقان", english: "Al-Furqan", verses: 77, type: "مكية" },
+      { number: 26, name: "الشعراء", english: "Ash-Shu'ara", verses: 227, type: "مكية" },
+      { number: 27, name: "النمل", english: "An-Naml", verses: 93, type: "مكية" },
+      { number: 28, name: "القصص", english: "Al-Qasas", verses: 88, type: "مكية" },
+      { number: 29, name: "العنكبوت", english: "Al-Ankabut", verses: 69, type: "مكية" },
+      { number: 30, name: "الروم", english: "Ar-Rum", verses: 60, type: "مكية" },
+      { number: 31, name: "لقمان", english: "Luqman", verses: 34, type: "مكية" },
+      { number: 32, name: "السجدة", english: "As-Sajda", verses: 30, type: "مكية" },
+      { number: 33, name: "الأحزاب", english: "Al-Ahzab", verses: 73, type: "مدنية" },
+      { number: 34, name: "سبأ", english: "Saba", verses: 54, type: "مكية" },
+      { number: 35, name: "فاطر", english: "Fatir", verses: 45, type: "مكية" },
+      { number: 36, name: "يس", english: "Ya-Sin", verses: 83, type: "مكية" },
+      { number: 37, name: "الصافات", english: "As-Saffat", verses: 182, type: "مكية" },
+      { number: 38, name: "ص", english: "Sad", verses: 88, type: "مكية" },
+      { number: 39, name: "الزمر", english: "Az-Zumar", verses: 75, type: "مكية" },
+      { number: 40, name: "غافر", english: "Ghafir", verses: 85, type: "مكية" },
+      { number: 41, name: "فصلت", english: "Fussilat", verses: 54, type: "مكية" },
+      { number: 42, name: "الشورى", english: "Ash-Shura", verses: 53, type: "مكية" },
+      { number: 43, name: "الزخرف", english: "Az-Zukhruf", verses: 89, type: "مكية" },
+      { number: 44, name: "الدخان", english: "Ad-Dukhan", verses: 59, type: "مكية" },
+      { number: 45, name: "الجاثية", english: "Al-Jathiya", verses: 37, type: "مكية" },
+      { number: 46, name: "الأحقاف", english: "Al-Ahqaf", verses: 35, type: "مكية" },
+      { number: 47, name: "محمد", english: "Muhammad", verses: 38, type: "مدنية" },
+      { number: 48, name: "الفتح", english: "Al-Fath", verses: 29, type: "مدنية" },
+      { number: 49, name: "الحجرات", english: "Al-Hujurat", verses: 18, type: "مدنية" },
+      { number: 50, name: "ق", english: "Qaf", verses: 45, type: "مكية" },
+      { number: 51, name: "الذاريات", english: "Adh-Dhariyat", verses: 60, type: "مكية" },
+      { number: 52, name: "الطور", english: "At-Tur", verses: 49, type: "مكية" },
+      { number: 53, name: "النجم", english: "An-Najm", verses: 62, type: "مكية" },
+      { number: 54, name: "القمر", english: "Al-Qamar", verses: 55, type: "مكية" },
+      { number: 55, name: "الرحمن", english: "Ar-Rahman", verses: 78, type: "مدنية" },
+      { number: 56, name: "الواقعة", english: "Al-Waqi'a", verses: 96, type: "مكية" },
+      { number: 57, name: "الحديد", english: "Al-Hadid", verses: 29, type: "مدنية" },
+      { number: 58, name: "المجادلة", english: "Al-Mujadila", verses: 22, type: "مدنية" },
+      { number: 59, name: "الحشر", english: "Al-Hashr", verses: 24, type: "مدنية" },
+      { number: 60, name: "الممتحنة", english: "Al-Mumtahina", verses: 13, type: "مدنية" },
+      { number: 61, name: "الصف", english: "As-Saff", verses: 14, type: "مدنية" },
+      { number: 62, name: "الجمعة", english: "Al-Jumu'a", verses: 11, type: "مدنية" },
+      { number: 63, name: "المنافقون", english: "Al-Munafiqun", verses: 11, type: "مدنية" },
+      { number: 64, name: "التغابن", english: "At-Taghabun", verses: 18, type: "مدنية" },
+      { number: 65, name: "الطلاق", english: "At-Talaq", verses: 12, type: "مدنية" },
+      { number: 66, name: "التحريم", english: "At-Tahrim", verses: 12, type: "مدنية" },
+      { number: 67, name: "الملك", english: "Al-Mulk", verses: 30, type: "مكية" },
+      { number: 68, name: "القلم", english: "Al-Qalam", verses: 52, type: "مكية" },
+      { number: 69, name: "الحاقة", english: "Al-Haqqa", verses: 52, type: "مكية" },
+      { number: 70, name: "المعارج", english: "Al-Ma'arij", verses: 44, type: "مكية" },
+      { number: 71, name: "نوح", english: "Nuh", verses: 28, type: "مكية" },
+      { number: 72, name: "الجن", english: "Al-Jinn", verses: 28, type: "مكية" },
+      { number: 73, name: "المزمل", english: "Al-Muzzammil", verses: 20, type: "مكية" },
+      { number: 74, name: "المدثر", english: "Al-Muddaththir", verses: 56, type: "مكية" },
+      { number: 75, name: "القيامة", english: "Al-Qiyama", verses: 40, type: "مكية" },
+      { number: 76, name: "الإنسان", english: "Al-Insan", verses: 31, type: "مدنية" },
+      { number: 77, name: "المرسلات", english: "Al-Mursalat", verses: 50, type: "مكية" },
+      { number: 78, name: "النبأ", english: "An-Naba", verses: 40, type: "مكية" },
+      { number: 79, name: "النازعات", english: "An-Nazi'at", verses: 46, type: "مكية" },
+      { number: 80, name: "عبس", english: "Abasa", verses: 42, type: "مكية" },
+      { number: 81, name: "التكوير", english: "At-Takwir", verses: 29, type: "مكية" },
+      { number: 82, name: "الانفطار", english: "Al-Infitar", verses: 19, type: "مكية" },
+      { number: 83, name: "المطففين", english: "Al-Mutaffifin", verses: 36, type: "مكية" },
+      { number: 84, name: "الانشقاق", english: "Al-Inshiqaq", verses: 25, type: "مكية" },
+      { number: 85, name: "البروج", english: "Al-Buruj", verses: 22, type: "مكية" },
+      { number: 86, name: "الطارق", english: "At-Tariq", verses: 17, type: "مكية" },
+      { number: 87, name: "الأعلى", english: "Al-A'la", verses: 19, type: "مكية" },
+      { number: 88, name: "الغاشية", english: "Al-Ghashiya", verses: 26, type: "مكية" },
+      { number: 89, name: "الفجر", english: "Al-Fajr", verses: 30, type: "مكية" },
+      { number: 90, name: "البلد", english: "Al-Balad", verses: 20, type: "مكية" },
+      { number: 91, name: "الشمس", english: "Ash-Shams", verses: 15, type: "مكية" },
+      { number: 92, name: "الليل", english: "Al-Layl", verses: 21, type: "مكية" },
+      { number: 93, name: "الضحى", english: "Ad-Duha", verses: 11, type: "مكية" },
+      { number: 94, name: "الشرح", english: "Ash-Sharh", verses: 8, type: "مكية" },
+      { number: 95, name: "التين", english: "At-Tin", verses: 8, type: "مكية" },
+      { number: 96, name: "العلق", english: "Al-Alaq", verses: 19, type: "مكية" },
+      { number: 97, name: "القدر", english: "Al-Qadr", verses: 5, type: "مكية" },
+      { number: 98, name: "البينة", english: "Al-Bayyina", verses: 8, type: "مدنية" },
+      { number: 99, name: "الزلزلة", english: "Az-Zalzala", verses: 8, type: "مدنية" },
+      { number: 100, name: "العاديات", english: "Al-Adiyat", verses: 11, type: "مكية" },
+      { number: 101, name: "القارعة", english: "Al-Qari'a", verses: 11, type: "مكية" },
+      { number: 102, name: "التكاثر", english: "At-Takathur", verses: 8, type: "مكية" },
+      { number: 103, name: "العصر", english: "Al-Asr", verses: 3, type: "مكية" },
+      { number: 104, name: "الهمزة", english: "Al-Humaza", verses: 9, type: "مكية" },
+      { number: 105, name: "الفيل", english: "Al-Fil", verses: 5, type: "مكية" },
+      { number: 106, name: "قريش", english: "Quraysh", verses: 4, type: "مكية" },
+      { number: 107, name: "الماعون", english: "Al-Ma'un", verses: 7, type: "مكية" },
+      { number: 108, name: "الكوثر", english: "Al-Kawthar", verses: 3, type: "مكية" },
+      { number: 109, name: "الكافرون", english: "Al-Kafirun", verses: 6, type: "مكية" },
+      { number: 110, name: "النصر", english: "An-Nasr", verses: 3, type: "مدنية" },
+      { number: 111, name: "المسد", english: "Al-Masad", verses: 5, type: "مكية" },
+      { number: 112, name: "الإخلاص", english: "Al-Ikhlas", verses: 4, type: "مكية" },
+      { number: 113, name: "الفلق", english: "Al-Falaq", verses: 5, type: "مكية" },
+      { number: 114, name: "الناس", english: "An-Nas", verses: 6, type: "مكية" }
+    ];
+
+    // Reciter audio sources - verified working URLs
+    const RECITERS = {
+      hisham: {
+        name: "هشام الهراز",
+        getUrl: (surahNum) => `https://server16.mp3quran.net/H-Lharraz/Rewayat-Warsh-A-n-Nafi/${String(surahNum).padStart(3, '0')}.mp3`
+      },
+      ilyas: {
+        name: "إلياس حجري",
+        getUrl: (surahNum) => `https://ia801501.us.archive.org/30/items/ilyas-hajri/${String(surahNum).padStart(3, '0')}.mp3`
+      },
+      qazabri: {
+        name: "عمر القزابري",
+        getUrl: (surahNum) => `https://server9.mp3quran.net/omar_warsh/${String(surahNum).padStart(3, '0')}.mp3`
+      }
+    };
+
+    // State
+    let currentSurah = 1;
+    let currentReciter = 'hisham';
+    let isPlaying = false;
+    let continuousPlay = false;
+    let playbackSpeed = 1;
+
+    // DOM Elements
+    const audio = document.getElementById('audioPlayer');
+    const reciterSelect = document.getElementById('reciterSelect');
+    const surahSelect = document.getElementById('surahSelect');
+    const playPauseBtn = document.getElementById('playPause');
+    const prevSurahBtn = document.getElementById('prevSurah');
+    const nextSurahBtn = document.getElementById('nextSurah');
+    const rewindBtn = document.getElementById('rewind');
+    const forwardBtn = document.getElementById('forward');
+    const skipBackBtn = document.getElementById('skipBack');
+    const skipForwardBtn = document.getElementById('skipForward');
+    const volumeSlider = document.getElementById('volumeSlider');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalTimeEl = document.getElementById('totalTime');
+    const currentSurahName = document.getElementById('currentSurahName');
+    const currentSurahInfo = document.getElementById('currentSurahInfo');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const continuousToggle = document.getElementById('continuousToggle');
+    const speedBtns = document.querySelectorAll('.speed-btn');
+
+    // Initialize surah dropdown
+    function initSurahSelect() {
+      surahSelect.innerHTML = SURAHS.map(s => 
+        `<option value="${s.number}">${s.number}. ${s.name}</option>`
+      ).join('');
+    }
+
+    // Format time
+    function formatTime(seconds) {
+      if (isNaN(seconds) || !isFinite(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // Convert to Arabic numerals
+    function toArabicNum(num) {
+      const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).split('').map(d => arabicNums[parseInt(d)] || d).join('');
+    }
+
+    // Update display
+    function updateDisplay() {
+      const surah = SURAHS.find(s => s.number === currentSurah);
+      if (surah) {
+        currentSurahName.textContent = surah.name;
+        currentSurahInfo.textContent = `سورة ${surah.type} • ${toArabicNum(surah.verses)} آيات`;
+      }
+    }
+
+    // Load audio
+    function loadAudio() {
+      const reciter = RECITERS[currentReciter];
+      const url = reciter.getUrl(currentSurah);
+      audio.src = url;
+      audio.playbackRate = playbackSpeed;
+      updateDisplay();
+    }
+
+    // Play/Pause
+    function togglePlay() {
+      if (isPlaying) {
+        audio.pause();
+      } else {
+        audio.play().catch(e => {
+          console.error('Playback failed:', e);
+          alert('تعذر تشغيل الصوت. يرجى المحاولة مرة أخرى.');
+        });
+      }
+    }
+
+    // Event listeners
+    audio.addEventListener('play', () => {
+      isPlaying = true;
+      playPauseBtn.textContent = '⏸';
+    });
+
+    audio.addEventListener('pause', () => {
+      isPlaying = false;
+      playPauseBtn.textContent = '▶';
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      const progress = (audio.currentTime / audio.duration) * 100;
+      progressFill.style.width = `${progress}%`;
+      currentTimeEl.textContent = formatTime(audio.currentTime);
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      totalTimeEl.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('ended', () => {
+      if (continuousPlay && currentSurah < 114) {
+        currentSurah++;
+        surahSelect.value = currentSurah;
+        loadAudio();
+        audio.play();
+      }
+    });
+
+    // Error handler
+    audio.addEventListener('error', () => {
+      console.error('Audio failed to load');
+      currentSurahName.textContent = '⚠️ تعذر التحميل';
+    });
+
+    // Progress bar click
+    progressBar.addEventListener('click', (e) => {
+      const rect = progressBar.getBoundingClientRect();
+      const percent = (e.clientX - rect.left) / rect.width;
+      audio.currentTime = percent * audio.duration;
+    });
+
+    // Controls
+    playPauseBtn.addEventListener('click', togglePlay);
+
+    prevSurahBtn.addEventListener('click', () => {
+      if (currentSurah > 1) {
+        currentSurah--;
+        surahSelect.value = currentSurah;
+        loadAudio();
+        if (isPlaying) audio.play();
+      }
+    });
+
+    nextSurahBtn.addEventListener('click', () => {
+      if (currentSurah < 114) {
+        currentSurah++;
+        surahSelect.value = currentSurah;
+        loadAudio();
+        if (isPlaying) audio.play();
+      }
+    });
+
+    rewindBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 30);
+    });
+
+    forwardBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 30);
+    });
+
+    skipBackBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+    });
+
+    skipForwardBtn.addEventListener('click', () => {
+      audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+    });
+
+    volumeSlider.addEventListener('input', (e) => {
+      audio.volume = e.target.value / 100;
+    });
+
+    reciterSelect.addEventListener('change', (e) => {
+      currentReciter = e.target.value;
+      loadAudio();
+    });
+
+    surahSelect.addEventListener('change', (e) => {
+      currentSurah = parseInt(e.target.value);
+      loadAudio();
+    });
+
+    continuousToggle.addEventListener('click', () => {
+      continuousPlay = !continuousPlay;
+      continuousToggle.classList.toggle('active', continuousPlay);
+    });
+
+    speedBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        speedBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        playbackSpeed = parseFloat(btn.dataset.speed);
+        audio.playbackRate = playbackSpeed;
+      });
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const reciter = RECITERS[currentReciter];
+      const url = reciter.getUrl(currentSurah);
+      const surah = SURAHS.find(s => s.number === currentSurah);
+      
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${String(currentSurah).padStart(3, '0')}_${surah.name}_${reciter.name}.mp3`;
+      a.target = '_blank';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'ArrowLeft') {
+        audio.currentTime = Math.max(0, audio.currentTime - 10);
+      } else if (e.code === 'ArrowRight') {
+        audio.currentTime = Math.min(audio.duration, audio.currentTime + 10);
+      } else if (e.code === 'ArrowUp') {
+        e.preventDefault();
+        if (currentSurah > 1) {
+          currentSurah--;
+          surahSelect.value = currentSurah;
+          loadAudio();
+          if (isPlaying) audio.play();
+        }
+      } else if (e.code === 'ArrowDown') {
+        e.preventDefault();
+        if (currentSurah < 114) {
+          currentSurah++;
+          surahSelect.value = currentSurah;
+          loadAudio();
+          if (isPlaying) audio.play();
+        }
+      }
+    });
+
+    // Initialize
+    initSurahSelect();
+    loadAudio();
+  </script>
+</body>
+</html>

@@ -26,7 +26,7 @@
 
     body {
       font-family: 'Amiri', serif;
-      background: var(--green-dark);
+      background: linear-gradient(135deg, #FDF8E8 0%, #F5EDD8 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -35,6 +35,7 @@
       padding: 20px;
       position: relative;
       overflow-x: hidden;
+      font-size: 22px;
     }
 
     /* Islamic geometric pattern background */
@@ -50,29 +51,29 @@
           0deg,
           transparent,
           transparent 50px,
-          rgba(212, 175, 55, 0.03) 50px,
-          rgba(212, 175, 55, 0.03) 51px
+          rgba(27, 77, 62, 0.05) 50px,
+          rgba(27, 77, 62, 0.05) 51px
         ),
         repeating-linear-gradient(
           90deg,
           transparent,
           transparent 50px,
-          rgba(212, 175, 55, 0.03) 50px,
-          rgba(212, 175, 55, 0.03) 51px
+          rgba(27, 77, 62, 0.05) 50px,
+          rgba(27, 77, 62, 0.05) 51px
         ),
         repeating-linear-gradient(
           45deg,
           transparent,
           transparent 35px,
-          rgba(212, 175, 55, 0.02) 35px,
-          rgba(212, 175, 55, 0.02) 36px
+          rgba(27, 77, 62, 0.03) 35px,
+          rgba(27, 77, 62, 0.03) 36px
         ),
         repeating-linear-gradient(
           -45deg,
           transparent,
           transparent 35px,
-          rgba(212, 175, 55, 0.02) 35px,
-          rgba(212, 175, 55, 0.02) 36px
+          rgba(27, 77, 62, 0.03) 35px,
+          rgba(27, 77, 62, 0.03) 36px
         );
       pointer-events: none;
       z-index: 0;
@@ -87,13 +88,13 @@
 
     /* Main card */
     .player-card {
-      background: linear-gradient(145deg, var(--green-deep), var(--green-dark));
+      background: linear-gradient(145deg, #FFFFFF, #F9F5EB);
       border-radius: 20px;
-      padding: 30px;
+      padding: 35px;
       box-shadow: 
-        0 25px 50px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(212, 175, 55, 0.2),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.05);
       border: 2px solid var(--gold-dark);
       position: relative;
       overflow: hidden;
@@ -105,8 +106,8 @@
       content: '❁';
       position: absolute;
       font-size: 24px;
-      color: var(--gold);
-      opacity: 0.6;
+      color: var(--green-deep);
+      opacity: 0.4;
     }
     .player-card::before { top: 10px; right: 15px; }
     .player-card::after { top: 10px; left: 15px; }
@@ -116,30 +117,30 @@
       text-align: center;
       margin-bottom: 25px;
       padding-bottom: 20px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      border-bottom: 1px solid rgba(27, 77, 62, 0.2);
     }
 
     .header h1 {
       font-family: 'Scheherazade New', serif;
-      font-size: 2.2rem;
-      color: var(--gold);
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-      margin-bottom: 5px;
+      font-size: 3rem;
+      color: var(--green-deep);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 8px;
     }
 
     .header .subtitle {
-      font-size: 0.95rem;
-      color: var(--gold-light);
-      opacity: 0.8;
+      font-size: 1.3rem;
+      color: var(--green-medium);
+      opacity: 0.9;
     }
 
     .bismillah {
       font-family: 'Amiri Quran', serif;
-      font-size: 1.8rem;
-      color: var(--gold);
+      font-size: 2.5rem;
+      color: var(--green-deep);
       text-align: center;
       margin-bottom: 25px;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
     }
 
     /* Selectors */
@@ -149,68 +150,68 @@
 
     .selector-label {
       display: block;
-      color: var(--gold-light);
-      font-size: 0.95rem;
-      margin-bottom: 8px;
+      color: var(--green-deep);
+      font-size: 1.4rem;
+      margin-bottom: 10px;
       padding-right: 5px;
+      font-weight: 700;
     }
 
     select {
       width: 100%;
-      padding: 14px 18px;
+      padding: 16px 20px;
       font-family: 'Amiri', serif;
-      font-size: 1.1rem;
-      background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
-      border: 1px solid var(--gold-dark);
+      font-size: 1.5rem;
+      background: #FFFFFF;
+      border: 2px solid var(--green-deep);
       border-radius: 12px;
-      color: var(--cream);
+      color: var(--green-dark);
       cursor: pointer;
       appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23D4AF37' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%231B4D3E' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: left 15px center;
       transition: all 0.3s ease;
     }
 
     select:hover {
-      border-color: var(--gold);
-      background-color: rgba(212, 175, 55, 0.1);
+      border-color: var(--gold-dark);
+      background-color: rgba(212, 175, 55, 0.05);
     }
 
     select:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--gold-dark);
       box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
     }
 
     select option {
-      background: var(--green-dark);
-      color: var(--cream);
+      background: #FFFFFF;
+      color: var(--green-dark);
       padding: 10px;
     }
 
     /* Current Surah Display */
     .current-surah {
       text-align: center;
-      padding: 25px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(212, 175, 55, 0.05));
+      padding: 30px;
+      background: linear-gradient(135deg, rgba(27, 77, 62, 0.08), rgba(27, 77, 62, 0.03));
       border-radius: 15px;
       margin-bottom: 20px;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 1px solid rgba(27, 77, 62, 0.2);
     }
 
     .surah-name {
       font-family: 'Scheherazade New', serif;
-      font-size: 2.5rem;
-      color: var(--gold);
-      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-      margin-bottom: 5px;
+      font-size: 3.5rem;
+      color: var(--green-deep);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 10px;
     }
 
     .surah-info {
-      color: var(--gold-light);
-      font-size: 0.9rem;
-      opacity: 0.8;
+      color: var(--green-medium);
+      font-size: 1.4rem;
     }
 
     /* Progress Bar */
@@ -221,27 +222,27 @@
     .time-display {
       display: flex;
       justify-content: space-between;
-      color: var(--gold-light);
-      font-size: 0.85rem;
-      margin-bottom: 8px;
+      color: var(--green-deep);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
       font-family: 'Courier New', monospace;
       direction: ltr;
     }
 
     .progress-bar {
       width: 100%;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 4px;
+      height: 12px;
+      background: rgba(27, 77, 62, 0.1);
+      border-radius: 6px;
       cursor: pointer;
       overflow: hidden;
-      border: 1px solid rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(27, 77, 62, 0.2);
     }
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
-      border-radius: 4px;
+      background: linear-gradient(90deg, var(--green-deep), var(--green-medium));
+      border-radius: 6px;
       width: 0%;
       transition: width 0.1s linear;
     }
@@ -256,10 +257,10 @@
     }
 
     .control-btn {
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.1));
-      border: 1px solid var(--gold-dark);
+      background: linear-gradient(145deg, rgba(27, 77, 62, 0.1), rgba(27, 77, 62, 0.05));
+      border: 2px solid var(--green-deep);
       border-radius: 50%;
-      color: var(--gold);
+      color: var(--green-deep);
       cursor: pointer;
       transition: all 0.3s ease;
       display: flex;
@@ -268,9 +269,9 @@
     }
 
     .control-btn:hover {
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.3), rgba(212, 175, 55, 0.2));
+      background: linear-gradient(145deg, rgba(27, 77, 62, 0.2), rgba(27, 77, 62, 0.1));
       transform: scale(1.05);
-      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+      box-shadow: 0 5px 15px rgba(27, 77, 62, 0.2);
     }
 
     .control-btn:active {
@@ -278,24 +279,25 @@
     }
 
     .control-btn.small {
-      width: 45px;
-      height: 45px;
-      font-size: 1.2rem;
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
     }
 
     .control-btn.large {
-      width: 70px;
-      height: 70px;
-      font-size: 1.8rem;
+      width: 90px;
+      height: 90px;
+      font-size: 2.5rem;
     }
 
     .play-btn {
-      background: linear-gradient(145deg, var(--gold), var(--gold-dark));
-      color: var(--green-dark);
+      background: linear-gradient(145deg, var(--green-deep), var(--green-dark));
+      color: #FFFFFF;
+      border-color: var(--green-dark);
     }
 
     .play-btn:hover {
-      background: linear-gradient(145deg, var(--gold-light), var(--gold));
+      background: linear-gradient(145deg, var(--green-medium), var(--green-deep));
     }
 
     /* Skip buttons */
@@ -309,20 +311,19 @@
 
     .skip-btn {
       background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 8px;
-      color: var(--gold-light);
-      padding: 8px 16px;
+      border: 2px solid var(--green-deep);
+      border-radius: 10px;
+      color: var(--green-deep);
+      padding: 12px 24px;
       font-family: 'Amiri', serif;
-      font-size: 0.9rem;
+      font-size: 1.3rem;
       cursor: pointer;
       transition: all 0.3s ease;
     }
 
     .skip-btn:hover {
-      background: rgba(212, 175, 55, 0.1);
-      border-color: var(--gold);
-      color: var(--gold);
+      background: rgba(27, 77, 62, 0.1);
+      border-color: var(--green-dark);
     }
 
     /* Volume */
@@ -335,15 +336,15 @@
     }
 
     .volume-icon {
-      color: var(--gold);
-      font-size: 1.2rem;
+      color: var(--green-deep);
+      font-size: 1.8rem;
     }
 
     .volume-slider {
       flex: 1;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 3px;
+      height: 10px;
+      background: rgba(27, 77, 62, 0.15);
+      border-radius: 5px;
       appearance: none;
       cursor: pointer;
       direction: ltr;
@@ -351,18 +352,18 @@
 
     .volume-slider::-webkit-slider-thumb {
       appearance: none;
-      width: 16px;
-      height: 16px;
-      background: var(--gold);
+      width: 22px;
+      height: 22px;
+      background: var(--green-deep);
       border-radius: 50%;
       cursor: pointer;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
     }
 
     .volume-slider::-moz-range-thumb {
-      width: 16px;
-      height: 16px;
-      background: var(--gold);
+      width: 22px;
+      height: 22px;
+      background: var(--green-deep);
       border-radius: 50%;
       cursor: pointer;
       border: none;
@@ -371,24 +372,24 @@
     /* Download Button */
     .download-btn {
       width: 100%;
-      padding: 15px;
-      background: linear-gradient(145deg, var(--burgundy), #5a252c);
-      border: 1px solid var(--gold-dark);
+      padding: 20px;
+      background: linear-gradient(145deg, var(--green-deep), var(--green-dark));
+      border: 2px solid var(--green-dark);
       border-radius: 12px;
-      color: var(--gold-light);
+      color: #FFFFFF;
       font-family: 'Amiri', serif;
-      font-size: 1.1rem;
+      font-size: 1.5rem;
       cursor: pointer;
       transition: all 0.3s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .download-btn:hover {
-      background: linear-gradient(145deg, #8a3640, var(--burgundy));
-      box-shadow: 0 5px 15px rgba(114, 47, 55, 0.4);
+      background: linear-gradient(145deg, var(--green-medium), var(--green-deep));
+      box-shadow: 0 5px 15px rgba(27, 77, 62, 0.3);
     }
 
     .download-btn:disabled {
@@ -399,16 +400,17 @@
     /* Loading State */
     .loading {
       text-align: center;
-      color: var(--gold-light);
+      color: var(--green-deep);
       padding: 20px;
+      font-size: 1.3rem;
     }
 
     .loading-spinner {
       display: inline-block;
-      width: 30px;
-      height: 30px;
-      border: 3px solid rgba(212, 175, 55, 0.3);
-      border-top-color: var(--gold);
+      width: 40px;
+      height: 40px;
+      border: 4px solid rgba(27, 77, 62, 0.2);
+      border-top-color: var(--green-deep);
       border-radius: 50%;
       animation: spin 1s linear infinite;
     }
@@ -421,9 +423,9 @@
     .footer {
       text-align: center;
       margin-top: 20px;
-      color: var(--gold-light);
-      opacity: 0.6;
-      font-size: 0.85rem;
+      color: var(--green-deep);
+      opacity: 0.7;
+      font-size: 1.2rem;
     }
 
     /* Decorative divider */
@@ -432,8 +434,8 @@
       align-items: center;
       gap: 15px;
       margin: 20px 0;
-      color: var(--gold);
-      opacity: 0.5;
+      color: var(--green-deep);
+      opacity: 0.4;
     }
 
     .divider::before,
@@ -441,11 +443,11 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      background: linear-gradient(90deg, transparent, var(--green-deep), transparent);
     }
 
     .divider span {
-      font-size: 1.2rem;
+      font-size: 1.4rem;
     }
 
     /* Continuous Play Toggle */
@@ -453,42 +455,42 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       margin-bottom: 15px;
-      color: var(--gold-light);
-      font-size: 0.9rem;
+      color: var(--green-deep);
+      font-size: 1.3rem;
     }
 
     .toggle {
       position: relative;
-      width: 50px;
-      height: 26px;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 13px;
+      width: 60px;
+      height: 32px;
+      background: rgba(27, 77, 62, 0.1);
+      border-radius: 16px;
       cursor: pointer;
       transition: all 0.3s ease;
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      border: 2px solid rgba(27, 77, 62, 0.3);
     }
 
     .toggle.active {
-      background: rgba(212, 175, 55, 0.3);
-      border-color: var(--gold);
+      background: rgba(27, 77, 62, 0.2);
+      border-color: var(--green-deep);
     }
 
     .toggle::after {
       content: '';
       position: absolute;
-      top: 3px;
-      right: 3px;
-      width: 18px;
-      height: 18px;
-      background: var(--gold);
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      background: var(--green-deep);
       border-radius: 50%;
       transition: all 0.3s ease;
     }
 
     .toggle.active::after {
-      right: calc(100% - 21px);
+      right: calc(100% - 26px);
     }
 
     /* Speed control */
@@ -496,46 +498,65 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       margin-bottom: 20px;
     }
 
     .speed-btn {
-      padding: 6px 12px;
+      padding: 10px 18px;
       background: transparent;
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 6px;
-      color: var(--gold-light);
-      font-size: 0.85rem;
+      border: 2px solid rgba(27, 77, 62, 0.3);
+      border-radius: 8px;
+      color: var(--green-deep);
+      font-size: 1.2rem;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .speed-btn.active {
-      background: rgba(212, 175, 55, 0.2);
-      border-color: var(--gold);
-      color: var(--gold);
+      background: rgba(27, 77, 62, 0.15);
+      border-color: var(--green-deep);
     }
 
     .speed-btn:hover {
-      border-color: var(--gold);
+      border-color: var(--green-deep);
+      background: rgba(27, 77, 62, 0.08);
     }
 
-    /* Responsive */
+    .speed-label {
+      color: var(--green-deep);
+      font-size: 1.2rem;
+    }
+
+    /* Responsive - keep fonts large on mobile */
     @media (max-width: 500px) {
+      body {
+        padding: 15px;
+      }
       .player-card {
-        padding: 20px;
+        padding: 25px 20px;
       }
       .header h1 {
-        font-size: 1.8rem;
+        font-size: 2.5rem;
       }
-      .surah-name {
+      .bismillah {
         font-size: 2rem;
       }
+      .surah-name {
+        font-size: 2.8rem;
+      }
+      .control-btn.small {
+        width: 55px;
+        height: 55px;
+        font-size: 1.4rem;
+      }
       .control-btn.large {
-        width: 60px;
-        height: 60px;
-        font-size: 1.5rem;
+        width: 80px;
+        height: 80px;
+        font-size: 2.2rem;
+      }
+      .controls {
+        gap: 10px;
       }
     }
   </style>
@@ -571,7 +592,7 @@
       <!-- Current Surah Display -->
       <div class="current-surah">
         <div class="surah-name" id="currentSurahName">الفاتحة</div>
-        <div class="surah-info" id="currentSurahInfo">سورة مكية • ٧ آيات</div>
+        <div class="surah-info" id="currentSurahInfo">سورة مكية • 7 آيات</div>
       </div>
 
       <!-- Progress Bar -->
@@ -587,8 +608,8 @@
 
       <!-- Skip Controls -->
       <div class="skip-controls">
-        <button class="skip-btn" id="skipBack">−١٠ ثانية</button>
-        <button class="skip-btn" id="skipForward">+١٠ ثانية</button>
+        <button class="skip-btn" id="skipBack">−10 ثانية</button>
+        <button class="skip-btn" id="skipForward">+10 ثانية</button>
       </div>
 
       <!-- Main Controls -->
@@ -603,9 +624,9 @@
       <!-- Speed Control -->
       <div class="speed-control">
         <span style="color: var(--gold-light); font-size: 0.85rem;">السرعة:</span>
-        <button class="speed-btn" data-speed="0.75">٠.٧٥</button>
-        <button class="speed-btn active" data-speed="1">١</button>
-        <button class="speed-btn" data-speed="1.25">١.٢٥</button>
+        <button class="speed-btn" data-speed="0.75">0.75x</button>
+        <button class="speed-btn active" data-speed="1">1x</button>
+        <button class="speed-btn" data-speed="1.25">1.25x</button>
       </div>
 
       <!-- Volume -->
@@ -815,18 +836,12 @@
       return `${mins}:${secs.toString().padStart(2, '0')}`;
     }
 
-    // Convert to Arabic numerals
-    function toArabicNum(num) {
-      const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-      return String(num).split('').map(d => arabicNums[parseInt(d)] || d).join('');
-    }
-
     // Update display
     function updateDisplay() {
       const surah = SURAHS.find(s => s.number === currentSurah);
       if (surah) {
         currentSurahName.textContent = surah.name;
-        currentSurahInfo.textContent = `سورة ${surah.type} • ${toArabicNum(surah.verses)} آيات`;
+        currentSurahInfo.textContent = `سورة ${surah.type} • ${surah.verses} آيات`;
       }
     }
 
